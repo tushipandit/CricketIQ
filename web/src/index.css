@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-pitch-950 text-cream antialiased font-sans min-h-screen;
+}
+
+.font-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.glass {
+  @apply bg-pitch-900/70 backdrop-blur-md border border-pitch-700/50;
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px -10px rgba(212, 160, 23, 0.35);
+}
