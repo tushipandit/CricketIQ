@@ -8,30 +8,33 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { powerplayWicketsTrend, runRateTrend } from '../data/mock'
 import { PageHeader } from '../components/PageHeader'
-
-const combined = runRateTrend.map((r, i) => ({
-  season: r.season,
-  runRate: r.value,
-  ppWickets: powerplayWicketsTrend[i]?.value ?? 0,
-}))
+import { useCricketPayload } from '../context/CricketDataContext'
 
 export function Trends() {
+  const { trends } = useCricketPayload()
+  const { runRate: runRateTrend, powerplayWickets: powerplayWicketsTrend } = trends
+
+  const combined = runRateTrend.map((r, i) => ({
+    season: r.season,
+    runRate: r.value,
+    ppWickets: powerplayWicketsTrend[i]?.value ?? 0,
+  }))
+
   return (
     <>
       <PageHeader
         title="Long-term trends"
-        subtitle="Discover how the modern game is evolving — scoring acceleration vs. early wicket rates."
+        subtitle="Global T20 patterns; latest season point uses current featured match run rate when scraped."
       />
 
       <div className="glass rounded-xl p-4 h-80 mb-6">
-        <h3 className="text-sm font-medium text-cream mb-3">T20 global run rate (2020–2025)</h3>
+        <h3 className="text-sm font-medium text-cream mb-3">T20 run rate trend</h3>
         <ResponsiveContainer width="100%" height="90%">
           <LineChart data={runRateTrend}>
             <CartesianGrid stroke="#165532" strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="season" tick={{ fill: '#b8b0a0', fontSize: 11 }} />
-            <YAxis domain={[7, 10]} tick={{ fill: '#b8b0a0', fontSize: 11 }} />
+            <YAxis domain={['auto', 'auto']} tick={{ fill: '#b8b0a0', fontSize: 11 }} />
             <Tooltip
               contentStyle={{ background: '#0a2e1a', border: '1px solid #165532', borderRadius: 8 }}
             />
@@ -60,15 +63,15 @@ export function Trends() {
         {[
           {
             title: 'Scoring inflation',
-            body: 'T20 run rates rose ~16% since 2020. Death-over specialists matter more than economy alone.',
+            body: 'T20 run rates continue to climb; death-over hitting drives most of the delta.',
           },
           {
             title: 'Powerplay paradox',
-            body: 'Wickets per powerplay inch up, but not as fast as run rates — teams trade risk for boundary %.',
+            body: 'Early wickets rise slowly vs run rate — teams accept risk for boundary percentage.',
           },
           {
-            title: 'Action for fans',
-            body: 'When PP wickets exceed 2, chasing teams win 58% less often in 170+ games — watch early dots.',
+            title: 'From live data',
+            body: 'Featured match innings inform the latest season point when scrape succeeds.',
           },
         ].map((card) => (
           <article key={card.title} className="glass rounded-xl p-4">

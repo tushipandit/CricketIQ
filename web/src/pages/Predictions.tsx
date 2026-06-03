@@ -1,16 +1,17 @@
-import { liveMatch } from '../data/mock'
 import { ballsRemaining, predictMatch, runsNeeded } from '../lib/analytics'
 import { PageHeader } from '../components/PageHeader'
 import { StatCard } from '../components/StatCard'
+import { useCricketPayload } from '../context/CricketDataContext'
 
 export function Predictions() {
+  const { liveMatch } = useCricketPayload()
   const pred = predictMatch(liveMatch)
 
   return (
     <>
       <PageHeader
         title="Real-time predictions"
-        subtitle="Data-driven win projections and score forecasts that update with match state."
+        subtitle="Win projections from scraped scorecard state (required rate, wickets, overs)."
       />
 
       <div className="glass rounded-2xl p-6 mb-6 border-gold-500/25 glow-gold text-center">
@@ -49,19 +50,19 @@ export function Predictions() {
         <div className="grid sm:grid-cols-2 gap-3 text-sm">
           <div className="bg-pitch-800/50 rounded-lg p-3">
             <p className="text-cream font-medium">Next wicket</p>
-            <p className="text-cream-muted mt-1">Win probability drops to ~31% for India</p>
+            <p className="text-cream-muted mt-1">Win probability drops sharply for the chasing side</p>
           </div>
           <div className="bg-pitch-800/50 rounded-lg p-3">
             <p className="text-cream font-medium">12-run over</p>
-            <p className="text-cream-muted mt-1">Win probability rises to ~62%</p>
+            <p className="text-cream-muted mt-1">Win probability rises for the chasing side</p>
           </div>
           <div className="bg-pitch-800/50 rounded-lg p-3">
             <p className="text-cream font-medium">Dot-ball over</p>
-            <p className="text-cream-muted mt-1">Win probability falls to ~38%</p>
+            <p className="text-cream-muted mt-1">Required rate pressure increases</p>
           </div>
           <div className="bg-pitch-800/50 rounded-lg p-3">
-            <p className="text-cream font-medium">Super over</p>
-            <p className="text-cream-muted mt-1">Toss + boundary % dominate (50/50 baseline)</p>
+            <p className="text-cream font-medium">Data refresh</p>
+            <p className="text-cream-muted mt-1">Predictions update when you click Refresh in the banner</p>
           </div>
         </div>
       </section>

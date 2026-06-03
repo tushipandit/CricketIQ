@@ -1,22 +1,25 @@
 import { useMemo, useState } from 'react'
-import { players } from '../data/mock'
 import { comparePlayers } from '../lib/analytics'
 import { PageHeader } from '../components/PageHeader'
+import { useCricketPayload } from '../context/CricketDataContext'
 
 export function Compare() {
-  const batters = players.filter((p) => p.role === 'batter' || p.role === 'allrounder')
-  const [aId, setAId] = useState('kohli')
-  const [bId, setBId] = useState('smith')
+  const { players, playerMap } = useCricketPayload()
+  const list = players.length ? players : Object.values(playerMap)
+  const batters = list.filter((p) => p.role === 'batter' || p.role === 'allrounder' || p.role === 'bowler')
 
-  const a = players.find((p) => p.id === aId)!
-  const b = players.find((p) => p.id === bId)!
+  const [aId, setAId] = useState(batters[0]?.id ?? 'kohli')
+  const [bId, setBId] = useState(batters[1]?.id ?? 'smith')
+
+  const a = batters.find((p) => p.id === aId) ?? batters[0]!
+  const b = batters.find((p) => p.id === bId) ?? batters[1]!
   const rows = useMemo(() => comparePlayers(a, b), [a, b])
 
   return (
     <>
       <PageHeader
         title="Player comparison"
-        subtitle="Meaningful head-to-head stats with recent form — not just career averages."
+        subtitle="Stats scraped from public Cricbuzz player profiles (T20 columns where available)."
       />
 
       <div className="flex flex-wrap gap-4 mb-6">
@@ -80,17 +83,9 @@ export function Compare() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-4 mt-6">
-        <FormSparkline label={`${a.name} — last 5 scores`} data={a.form} color="#3b82f6" />
-        <FormSparkline label={`${b.name} — last 5 scores`} data={b.form} color="#facc15" />
+        <FormSparkline label={`${a.name} — form`} data={a.form} color="#3b82f6" />
+        <FormSparkline label={`${b.name} — form`} data={b.form} color="#facc15" />
       </div>
-
-      <p className="text-sm text-cream-muted mt-6 glass rounded-xl p-4">
-        <strong className="text-cream">Context:</strong> Kohli’s higher chase average and strike rate favor
-        death-overs scenarios; Smith’s recent dip in T20 form (avg {(
-          b.form.reduce((s, n) => s + n, 0) / b.form.length
-        ).toFixed(0)}{' '}
-        last 5) suggests caution for fantasy captaincy tonight.
-      </p>
     </>
   )
 }

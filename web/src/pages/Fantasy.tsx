@@ -1,5 +1,5 @@
-import { fantasyPicks } from '../data/mock'
 import { PageHeader } from '../components/PageHeader'
+import { useCricketPayload } from '../context/CricketDataContext'
 
 const riskStyle = {
   low: 'bg-emerald-500/20 text-emerald-300',
@@ -8,13 +8,14 @@ const riskStyle = {
 }
 
 export function Fantasy() {
+  const { fantasyPicks } = useCricketPayload()
   const sorted = [...fantasyPicks].sort((a, b) => b.pointsProj - a.pointsProj)
 
   return (
     <>
       <PageHeader
         title="Fantasy guidance"
-        subtitle="Projected points, role fit, and risk — tied to live match context, not generic rankings."
+        subtitle="Picks ranked from scraped player profiles and current match context."
       />
 
       <div className="space-y-4">
@@ -47,16 +48,6 @@ export function Fantasy() {
           </article>
         ))}
       </div>
-
-      <section className="glass rounded-xl p-5 mt-8">
-        <h3 className="text-sm font-medium text-cream mb-3">Tonight’s strategy</h3>
-        <ul className="text-sm text-cream-muted space-y-2 list-disc list-inside">
-          <li>Captain: Hardik — highest ceiling with finisher role in a chase.</li>
-          <li>Vice-captain: Kohli — safer floor if wickets fall.</li>
-          <li>Avoid: high-economy pace on dew nights unless strike wickets early.</li>
-          <li>Stack: one India chase batter + one Aus death bowler for balance.</li>
-        </ul>
-      </section>
     </>
   )
 }

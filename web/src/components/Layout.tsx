@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { Activity, BarChart3, GitCompare, Home, Sparkles, TrendingUp, Trophy } from 'lucide-react'
+import { Activity, BarChart3, GitCompare, Home, TrendingUp, Trophy } from 'lucide-react'
+import { DataBanner } from './DataBanner'
 
 const nav = [
   { to: '/', label: 'Dashboard', icon: Home },
@@ -44,14 +45,9 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="hidden lg:block px-5 pb-6 mt-auto">
-          <div className="glass rounded-xl p-3 text-xs text-cream-muted border-gold-500/20">
-            <Sparkles className="w-4 h-4 text-gold-400 mb-2" />
-            Demo data — wire <code className="text-gold-400/80">tools/</code> + live APIs for production.
-          </div>
-        </div>
       </aside>
       <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <DataBanner />
         <Outlet />
       </main>
     </div>
